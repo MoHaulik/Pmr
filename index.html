@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Serene - PMR Guide</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@300;400;500&display=swap');
+        
+        :root {
+            --primary: #8E7AB5;
+            --secondary: #B784B7;
+            --accent: #E493B3;
+            --light: #F5F5F5;
+            --dark: #333333;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #FAF9F6;
+            color: var(--dark);
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .breathing-circle {
+            animation: pulse 8s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+        
+        .muscle-highlight {
+            transition: all 0.3s ease;
+        }
+        
+        .muscle-highlight.active {
+            fill: var(--accent);
+            filter: drop-shadow(0 0 8px rgba(142, 122, 181, 0.6));
+        }
+        
+        .progress-bar {
+            transition: width 0.5s ease;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* iPhone frame styling */
+        .iphone-frame {
+            position: relative;
+            width: 375px;
+            height: 812px;
+            margin: 0 auto;
+            border-radius: 40px;
+            background-color: #000;
+            padding: 15px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FAF9F6 0%, #F0EDE5 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40%;
+            height: 30px;
+            background-color: #000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-100 p-4">
+    <!-- iPhone Frame Container -->
+    <div class="iphone-frame">
+        <div class="notch"></div>
+        <div class="screen relative">
+            <!-- App Header -->
+            <header class="pt-12 px-6">
+                <h1 class="title-font text-3xl font-semibold text-gray-800">Serene</h1>
+                <p class="text-sm text-gray-500 mt-1">Progressive Muscle Relaxation</p>
+            </header>
+            
+            <!-- Main Content Area -->
+            <main class="h-full overflow-y-auto pb-24">
+                <!-- Welcome Screen -->
+                <div id="welcome-screen" class="px-6 pt-8 fade-in">
+                    <div class="flex justify-center mb-8">
+                        <div class="breathing-circle w-48 h-48 rounded-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center shadow-lg">
+                            <div class="w-40 h-40 rounded-full bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center shadow-inner">
+                                <i class="fas fa-spa text-4xl text-purple-500"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="title-font text-2xl font-semibold text-center text-gray-800 mb-4">Welcome to PMR</h2>
+                    <p class="text-gray-600 text-center mb-6">
+                        Progressive Muscle Relaxation is a technique that helps you relieve stress by systematically tensing and relaxing muscle groups.
+                    </p>
+                    
+                    <div class="bg-white rounded-xl p-4 shadow-sm mb-6">
+                        <div class="flex items-center mb-3">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-clock text-purple-500 text-sm"></i>
+                            </div>
+                            <span class="font-medium">Duration: 12-15 minutes</span>
+                        </div>
+                        <div class="flex items-center mb-3">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-music text-blue-500 text-sm"></i>
+                            </div>
+                            <span class="font-medium">Soothing background sounds</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-heart text-pink-500 text-sm"></i>
+                            </div>
+                            <span class="font-medium">Reduces stress & anxiety</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="startSession()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all duration-300 mt-4">
+                        Begin Session
+                    </button>
+                </div>
+                
+                <!-- Instruction Screen -->
+                <div id="instruction-screen" class="hidden px-6 pt-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <button onclick="goBack('instruction-screen', 'welcome-screen')" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+                            <i class="fas fa-chevron-left text-gray-500"></i>
+                        </button>
+                        <h2 class="title-font text-xl font-semibold text-gray-800">Getting Ready</h2>
+                        <div class="w-10"></div>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-5 shadow-sm mb-6">
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-couch text-purple-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-800">Find a Comfortable Position</h3>
+                                <p class="text-gray-600 text-sm mt-1">Sit or lie down in a quiet place where you won't be disturbed.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start mb-4">
+                            <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-tshirt text-blue-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-800">Wear Comfortable Clothing</h3>
+                                <p class="text-gray-600 text-sm mt-1">Remove anything that might restrict your movement or breathing.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0">
+                                <i class="fas fa-wind text-pink-500 text-sm"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-800">Focus on Your Breathing</h3>
+                                <p class="text-gray-600 text-sm mt-1">Breathe naturally and don't strain. The goal is relaxation, not perfection.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h3 class="font-medium text-gray-800 mb-3">Muscle Groups We'll Relax</h3>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white rounded-lg p-3 shadow-sm flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-hand-paper text-purple-500 text-sm"></i>
+                                </div>
+                                <span class="text-sm">Hands & Arms</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-face-smile text-blue-500 text-sm"></i>
+                                </div>
+                                <span class="text-sm">Face & Jaw</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-arrows-up-down text-pink-500 text-sm"></i>
+                                </div>
+                                <span class="text-sm">Shoulders</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-person text-yellow-500 text-sm"></i>
+                                </div>
+                                <span class="text-sm">Chest & Back</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-utensils text-green-500 text-sm"></i>
+                                </div>
+                                <span class="text-sm">Stomach</span>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 shadow-sm flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center mr-2">
+                                    <i class="fas fa-shoe-prints text-indigo-500 text-sm"></i>
+                                </div>
+                                <span class="text-sm">Legs & Feet</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button onclick="beginExercise()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all duration-300 mt-2">
+                        I'm Ready
+                    </button>
+                </div>
+                
+                <!-- Session Screen -->
+                <div id="session-screen" class="hidden px-6 pt-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <button onclick="pauseSession()" id="pause-btn" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+                            <i class="fas fa-pause text-gray-500"></i>
+                        </button>
+                        <div class="text-center">
+                            <h2 class="title-font text-xl font-semibold text-gray-800" id="current-step">Hands & Arms</h2>
+                            <p class="text-sm text-gray-500" id="step-count">Step 1 of 6</p>
+                        </div>
+                        <button onclick="endSession()" class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm">
+                            <i class="fas fa-times text-gray-500"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-gradient-to-r from-purple-400 to-pink-400 progress-bar" style="width: 16%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center mb-8">
+                        <svg id="body-svg" width="200" height="300" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Head -->
+                            <circle cx="100" cy="50" r="25" fill="#F3E5AB" class="muscle-highlight" id="head"/>
+                            
+                            <!-- Neck -->
+                            <rect x="95" y="75" width="10" height="15" fill="#F3E5AB" class="muscle-highlight" id="neck"/>
+                            
+                            <!-- Shoulders -->
+                            <path d="M60 90 L140 90 L130 110 L70 110 Z" fill="#F3E5AB" class="muscle-highlight" id="shoulders"/>
+                            
+                            <!-- Arms -->
+                            <path d="M60 90 L40 150 L50 155 L70 110" fill="#F3E5AB" class="muscle-highlight" id="left-arm"/>
+                            <path d="M140 90 L160 150 L150 155 L130 110" fill="#F3E5AB" class="muscle-highlight" id="right-arm"/>
+                            
+                            <!-- Hands -->
+                            <circle cx="45" cy="170" r="10" fill="#F3E5AB" class="muscle-highlight" id="left-hand"/>
+                            <circle cx="155" cy="170" r="10" fill="#F3E5AB" class="muscle-highlight" id="right-hand"/>
+                            
+                            <!-- Torso -->
+                            <rect x="80" y="110" width="40" height="60" fill="#F3E5AB" rx="5" class="muscle-highlight" id="torso"/>
+                            
+                            <!-- Legs -->
+                            <path d="M80 170 L70 250 L85 255 L90 180" fill="#F3E5AB" class="muscle-highlight" id="left-leg"/>
+                            <path d="M120 170 L130 250 L115 255 L110 180" fill="#F3E5AB" class="muscle-highlight" id="right-leg"/>
+                            
+                            <!-- Feet -->
+                            <path d="M70 250 L50 255 L60 265 L85 255" fill="#F3E5AB" class="muscle-highlight" id="left-foot"/>
+                            <path d="M130 250 L150 255 L140 265 L115 255" fill="#F3E5AB" class="muscle-highlight" id="right-foot"/>
+                        </svg>
+                    </div>
+                    
+                    <div class="bg-white rounded-xl p-5 shadow-sm mb-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3">
+                                <i class="fas fa-lightbulb text-purple-500"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-medium text-gray-800" id="instruction-title">Tense Your Hands</h3>
+                                <p class="text-gray-600 text-sm mt-1" id="instruction-text">Clench your fists tightly for 5-7 seconds, then release.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-4">
+                            <div class="text-center">
+                                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mx-auto mb-1">
+                                    <i class="fas fa-stopwatch text-purple-500"></i>
+                                </div>
+                                <span class="text-xs font-medium" id="timer">00:05</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-1">
+                                    <i class="fas fa-heartbeat text-blue-500"></i>
+                                </div>
+                                <span class="text-xs font-medium">Breathe Deeply</span>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-12 h-12 rounded-full bg-pink-100 flex items-center justify-center mx-auto mb-1">
+                                    <i class="fas fa-spa text-pink-500"></i>
+                                </div>
+                                <span class="text-xs font-medium">Feel Relaxed</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center space-x-4">
+                        <button onclick="previousStep()" class="w-12 h-12 rounded-full bg-white flex items-center justify-center shadow-sm">
+                            <i class="fas fa-chevron-left text-gray-500"></i>
+                        </button>
+                        <button onclick="nextStep()" id="next-btn" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all duration-300">
+                            Next Step
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Pause Screen -->
+                <div id="pause-screen" class="hidden absolute inset-0 bg-black bg-opacity-80 flex items-center justify-center z-20">
+                    <div class="bg-white rounded-xl p-6 w-4/5 max-w-sm">
+                        <h2 class="title-font text-xl font-semibold text-center text-gray-800 mb-4">Session Paused</h2>
+                        <p class="text-gray-600 text-center mb-6">
+                            Your relaxation session is currently paused. Would you like to continue or end the session?
+                        </p>
+                        <button onclick="resumeSession()" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-medium shadow-lg mb-3">
+                            Continue Session
+                        </button>
+                        <button onclick="confirmEndSession()" class="w-full bg-white text-gray-700 py-3 rounded-xl font-medium border border-gray-200">
+                            End Session
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Completion Screen -->
+                <div id="completion-screen" class="hidden absolute inset-0 bg-gradient-to-br from-purple-50 to-pink-50 flex flex-col items-center justify-center z-20 px-6">
+                    <div class="text-center mb-8">
+                        <div class="w-32 h-32 rounded-full bg-gradient-to-br from-purple-200 to-pink-200 flex items-center justify-center shadow-lg mx-auto mb-6">
+                            <div class="w-28 h-28 rounded-full bg-gradient-to-br from-purple-100 to-pink-100 flex items-center justify-center shadow-inner">
+                                <i class="fas fa-check text-4xl text-purple-500"></i>
+                            </div>
+                        </div>
+                        <h2 class="title-font text-2xl font-semibold text-gray-800 mb-2">Session Complete!</h2>
+                        <p class="text-gray-600">
+                            You've successfully completed your Progressive Muscle Relaxation session. How do you feel?
+                        </p>
+                    </div>
+                    
+                    <div class="w-full max-w-xs mb-8">
+                        <div class="bg-white rounded-xl p-5 shadow-sm mb-4">
+                            <h3 class="font-medium text-gray-800 mb-3">Rate Your Relaxation</h3>
+                            <div class="flex justify-between">
+                                <button class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <span class="text-purple-500">1</span>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <span class="text-purple-500">2</span>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center">
+                                    <span class="text-white">3</span>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <span class="text-purple-500">4</span>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center">
+                                    <span class="text-purple-500">5</span>
+                                </button>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                <span>Stressed</span>
+                                <span>Relaxed</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-3">
+                            <button onclick="restartSession()" class="flex-1 bg-white text-gray-700 py-3 rounded-xl font-medium border border-gray-200">
+                                <i class="fas fa-redo mr-2"></i> Restart
+                            </button>
+                            <button onclick="closeSession()" class="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-medium shadow-lg">
+                                <i class="fas fa-home mr-2"></i> Finish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Navigation -->
+            <nav class="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-200 py-3 px-6 flex justify-around">
+                <button class="text-gray-500 flex flex-col items-center">
+                    <i class="fas fa-home text-lg"></i>
+                    <span class="text-xs mt-1">Home</span>
+                </button>
+                <button class="text-purple-500 flex flex-col items-center">
+                    <i class="fas fa-spa text-lg"></i>
+                    <span class="text-xs mt-1">PMR</span>
+                </button>
+                <button class="text-gray-500 flex flex-col items-center">
+                    <i class="fas fa-chart-line text-lg"></i>
+                    <span class="text-xs mt-1">Progress</span>
+                </button>
+                <button class="text-gray-500 flex flex-col items-center">
+                    <i class="fas fa-cog text-lg"></i>
+                    <span class="text-xs mt-1">Settings</span>
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // PMR Steps Data
+        const pmrSteps = [
+            {
+                title: "Hands & Arms",
+                instruction: "Clench your fists tightly for 5-7 seconds, then release and feel the relaxation.",
+                muscles: ["left-hand", "right-hand", "left-arm", "right-arm"],
+                duration: 7
+            },
+            {
+                title: "Face & Jaw",
+                instruction: "Tense all the muscles in your face by scrunching your eyes and clenching your jaw, then release.",
+                muscles: ["head"],
+                duration: 7
+            },
+            {
+                title: "Shoulders",
+                instruction: "Lift your shoulders up toward your ears, hold for 5-7 seconds, then let them drop.",
+                muscles: ["shoulders", "neck"],
+                duration: 7
+            },
+            {
+                title: "Chest & Back",
+                instruction: "Take a deep breath and hold it while arching your back slightly, then exhale and relax.",
+                muscles: ["torso"],
+                duration: 7
+            },
+            {
+                title: "Stomach",
+                instruction: "Tighten your abdominal muscles as if bracing for a punch, hold, then release.",
+                muscles: ["torso"],
+                duration: 7
+            },
+            {
+                title: "Legs & Feet",
+                instruction: "Point your toes upward to tense your legs and feet, hold, then release completely.",
+                muscles: ["left-leg", "right-leg", "left-foot", "right-foot"],
+                duration: 7
+            }
+        ];
+        
+        let currentStep = 0;
+        let timerInterval;
+        let remainingTime = pmrSteps[0].duration;
+        let isPaused = false;
+        
+        // Start the PMR session
+        function startSession() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('instruction-screen').classList.remove('hidden');
+            document.getElementById('instruction-screen').classList.add('fade-in');
+        }
+        
+        // Begin the exercises
+        function beginExercise() {
+            document.getElementById('instruction-screen').classList.add('hidden');
+            document.getElementById('session-screen').classList.remove('hidden');
+            document.getElementById('session-screen').classList.add('fade-in');
+            
+            updateStepDisplay();
+            startTimer();
+        }
+        
+        // Go back to previous screen
+        function goBack(current, previous) {
+            document.getElementById(current).classList.add('hidden');
+            document.getElementById(previous).classList.remove('hidden');
+            document.getElementById(previous).classList.add('fade-in');
+        }
+        
+        // Update the display for current step
+        function updateStepDisplay() {
+            const step = pmrSteps[currentStep];
+            
+            // Update text
+            document.getElementById('current-step').textContent = step.title;
+            document.getElementById('step-count').textContent = `Step ${currentStep + 1} of ${pmrSteps.length}`;
+            document.getElementById('instruction-title').textContent = step.title;
+            document.getElementById('instruction-text').textContent = step.instruction;
+            
+            // Update progress bar
+            const progressPercent = ((currentStep + 1) / pmrSteps.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            
+            // Highlight muscles
+            document.querySelectorAll('.muscle-highlight').forEach(el => {
+                el.classList.remove('active');
+            });
+            
+            step.muscles.forEach(muscleId => {
+                document.getElementById(muscleId).classList.add('active');
+            });
+            
+            // Update timer display
+            remainingTime = step.duration;
+            updateTimerDisplay();
+        }
+        
+        // Start the timer for current step
+        function startTimer() {
+            clearInterval(timerInterval);
+            
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    remainingTime--;
+                    updateTimerDisplay();
+                    
+                    if (remainingTime <= 0) {
+                        clearInterval(timerInterval);
+                        document.getElementById('next-btn').textContent = 'Next Step';
+                    }
+                }
+            }, 1000);
+        }
+        
+        // Update timer display
+        function updateTimerDisplay() {
+            const minutes = Math.floor(remainingTime / 60);
+            const seconds = remainingTime % 60;
+            document.getElementById('timer').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Go to next step
+        function nextStep() {
+            if (currentStep < pmrSteps.length - 1) {
+                currentStep++;
+                updateStepDisplay();
+                startTimer();
+                document.getElementById('next-btn').textContent = 'Skip';
+            } else {
+                completeSession();
+            }
+        }
+        
+        // Go to previous step
+        function previousStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                updateStepDisplay();
+                startTimer();
+                document.getElementById('next-btn').textContent = 'Skip';
+            }
+        }
+        
+        // Pause the session
+        function pauseSession() {
+            isPaused = true;
+            document.getElementById('pause-screen').classList.remove('hidden');
+            document.getElementById('pause-btn').innerHTML = '<i class="fas fa-play text-gray-500"></i>';
+        }
+        
+        // Resume the session
+        function resumeSession() {
+            isPaused = false;
+            document.getElementById('pause-screen').classList.add('hidden');
+            document.getElementById('pause-btn').innerHTML = '<i class="fas fa-pause text-gray-500"></i>';
+        }
+        
+        // End the session (show confirmation)
+        function endSession() {
+            pauseSession();
+        }
+        
+        // Confirm ending the session
+        function confirmEndSession() {
+            document.getElementById('pause-screen').classList.add('hidden');
+            document.getElementById('session-screen').classList.add('hidden');
+            completeSession();
+        }
+        
+        // Complete the session
+        function completeSession() {
+            clearInterval(timerInterval);
+            document.getElementById('session-screen').classList.add('hidden');
+            document.getElementById('completion-screen').classList.remove('hidden');
+            document.getElementById('completion-screen').classList.add('fade-in');
+        }
+        
+        // Restart the session
+        function restartSession() {
+            currentStep = 0;
+            document.getElementById('completion-screen').classList.add('hidden');
+            document.getElementById('session-screen').classList.remove('hidden');
+            updateStepDisplay();
+            startTimer();
+        }
+        
+        // Close the session and return to home
+        function closeSession() {
+            currentStep = 0;
+            document.getElementById('completion-screen').classList.add('hidden');
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            document.getElementById('welcome-screen').classList.add('fade-in');
+        }
+    </script>
+</body>
+</html>
